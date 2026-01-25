@@ -58,4 +58,4 @@ def compile_and_run():
         print("Error: g++ not found. Please ensure MinGW or GCC is installed and added to PATH.")
 
 if __name__ == "__main__":
-    compile_and_run()
+    compile_and_run() 

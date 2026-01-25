@@ -1,6 +1,6 @@
 # Chess Matchmaking (Swiss Format)
 ## What is it?
-A cross-platform terminal based C++ tool for managing chess tournaments held using the Swiss format. It is capable of handling players, matchmaking, tracking scores, and calculating Buchholz and Sonneborn-Berger tie-break points. 
+A cross-platform terminal based C++ tool for managing chess tournaments held using the Swiss format. It is capable of handling players, matchmaking, tracking scores, and calculating Buchholz and Sonneborn-Berger tie-break points.  
 
 ## Stats
 

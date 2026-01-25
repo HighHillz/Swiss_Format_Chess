@@ -1,0 +1,18 @@
+# Build artifacts
+build/
+swiss_management
+swiss_management.exe
+*.o
+
+# IDE specific files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Output data
+data/standings.csv
