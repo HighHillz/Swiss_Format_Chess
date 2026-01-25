@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to this project will be noted here.
+All notable changes to this project will be noted here. 
 
 ---
 
