@@ -4,6 +4,14 @@ All notable changes to this project will be noted here.
 
 ---
 
+## [1.2.0] - 25 Jan 2026
+
+### Added
+- Cross-platform support
+
+### Fixed
+- Program now prints "Exiting..." when user exits the main menu
+
 ## [1.1.1] - 24 July 2025
 
 ### Bugs Fixed

@@ -1,10 +1,10 @@
 # Chess Matchmaking (Swiss Format)
 ## What is it?
-A terminal based C++ tool for managing chess tournaments held using the Swiss format. It is capable of handling players, matchmaking and tracking scores.
+A cross-platform terminal based C++ tool for managing chess tournaments held using the Swiss format. It is capable of handling players, matchmaking, tracking scores, and calculating Buchholz and Sonneborn-Berger tie-break points.
 
 ## Stats
 
-![Version](https://img.shields.io/badge/Version-1.1.1-blue.svg)
+![Version](https://img.shields.io/badge/Version-1.2.0-blue.svg)
 ![Status](https://img.shields.io/badge/Status-Completed-green.svg)
 
 ## File Structure
@@ -24,13 +24,64 @@ A terminal based C++ tool for managing chess tournaments held using the Swiss fo
  ┃  ┣ 📄 round.cpp             # Responsible for starting the round, setting results and going to the next round
  ┃  ┣ 📄 tournament.cpp        # Application that connects all units together to make the project 
  ┃  ┗ 📄 console_utils.cpp     # A list of console utility functions for better UX
+ ┣ 📄 Makefile                # Platform-agnostic build system
  ┣ 📄 CHANGELOG.md             # Version history
  ┗ 📄 README.md                # You’re looking at it 😎 (Current version details)
 ```
 
-## How to Run
-- First of all, ensure that the latest version of Python and MinGw C++ compiler are installed.
-- To start the application, run the `scripts/compiler.py` file.
+
+# How to Run
+- Ensure a C++ compiler (like `g++`) and `make` are installed.
+
+### Using Make (Recommended)
+This project includes a platform-agnostic `Makefile` that works on multiple platforms.
+
+#### Linux / macOS
+Open your terminal and run:
+```bash
+# To build the project
+make
+
+# To run the application
+make run
+
+# To clean build artifacts
+make clean
+```
+
+#### Windows
+You can use **MinGW** or **MSYS2**. In your terminal (Command Prompt, PowerShell, or Git Bash):
+```bash
+# To build the project
+make
+
+# To run the application
+make run
+
+# To clean build artifacts
+make clean
+```
+> [!NOTE]
+> If `make` is not recognized on Windows, you might need to use `mingw32-make`.
+
+### Manual Compilation
+Alternatively, you can use the provided scripts in the `scripts/` directory:
+
+#### Linux / macOS
+```bash
+./scripts/run.sh
+```
+
+#### Windows
+Double-click `scripts/run.bat` or run in terminal:
+```bash
+scripts/run.bat
+```
+
+#### Python (Cross-platform)
+```bash
+python scripts/compiler.py
+```
 
 ## Inspiration
 I recently took part in a casual chess tournament that used the Swiss system for matchmaking. The organizers were using a digital tool to track player scores and match progress — it was clean, minimal, and super efficient.
@@ -47,11 +98,3 @@ My goal? To create a lightweight, beginner-friendly Swiss Tournament Manager tha
 - 🏡 Casual home games with friends and family
 
 Whether you're a chess enthusiast or just organizing a fun event, I hope this tool makes your tournament experience smoother and smarter. ♟️💻
-
-## Roadmap
-- [x] Assigning colours to players
-- [x] Display players based on colours assigned
-- [x] Sonneborn-Berger tie breaker check
-
-## Contribution
-Feel free to make an edit or change to this project to improve its stability. You may do so by first pulling a request or an issue to talk about it. All are welcome!
