@@ -1,100 +1,49 @@
-# Chess Matchmaking (Swiss Format)
-## What is it?
-A cross-platform terminal based C++ tool for managing chess tournaments held using the Swiss format. It is capable of handling players, matchmaking, tracking scores, and calculating Buchholz and Sonneborn-Berger tie-break points.  
+# Swiss Format Chess Tournament
 
-## Stats
+An advanced, command-line based tournament management system built with C++17 to orchestrate chess tournaments using the Swiss pairing system. This application loads player databases, generates round-by-round pairings, balances color allocations, handles byes, calculates standard tie-breakers (Buchholz and Sonneborn-Berger), and exports final standings.
 
-![Version](https://img.shields.io/badge/Version-1.2.0-blue.svg)
-![Status](https://img.shields.io/badge/Status-Completed-green.svg)
+![Latest Version](https://img.shields.io/badge/Latest%20Version-1.2.0-blue.svg)
+![Status](https://img.shields.io/badge/Status-Inctive-yellow.svg)
 
-## File Structure
+
+## 🌟 Features
+
+### 1. CSV-Based Player Data Management
+* **Flexible CSV Ingestion**: Loads participating player profiles and initial seedings directly from standard `.csv` files.
+* **Standings Export**: Writes the final ranked tournament leaderboard back to a specified CSV output file.
+* **Error Verification**: Validates file existence and formatting to prevent application crashes and data loss.
+
+### 2. Swiss Matchmaking Engine
+* **Balanced Pairing Algorithm**: Matches players with similar scores across rounds, preventing duplicate pairings.
+* **Color Balance Tracker**: Automatically records piece color history (White vs. Black) to ensure balanced color assignments.
+* **Bye Assignment**: Detects odd player counts and awards a bye (1.0 point reward) to the lowest-ranked eligible player.
+
+### 3. Dynamic Round & Tie-Breaker Execution
+* **Interactive Results Input**: Allows manual entry of round outcomes (Wins, Losses, Draws) to dynamically update cumulative scores.
+* **Buchholz System**: Computes the sum of all opponents' scores for each player to resolve score ties.
+* **Sonneborn-Berger System**: Calculates the secondary tie-breaker metric based on opponents' scores in wins and draws.
+
+### 4. Console Interface & Cross-Platform Support
+* **Menu-Driven CLI**: Provides clean terminal menus for importing databases, executing matches, and viewing real-time standings.
+* **Visual Color Coding**: Utilizes ANSI color outputs (cyan, yellow, red, green) for enhanced command line readability.
+* **Cross-Platform Compatibility**: Fully compatible with Linux, macOS, and Windows build environments.
+
+## 🚀 How to Run
+
+This is a C++17 application. You need a modern C++ compiler (such as `g++` or `clang++`) installed on your system to compile and execute it.
+
+It is recommended to run Swiss Format Chess Tournament using one of the following methods:
+
+### Option A: Running via Makefile (Easiest)
+Open a terminal in the project directory and run the following command to build and start the program automatically:
 ```bash
-📂Swiss Format Manager
- ┣ 📂 data
- ┃  ┣ 📄 players.csv           # Contains all player data
- ┃  ┗ 📄 standings.csv         # Stores final standings
- ┣ 📂 include                  # Contains all header files
- ┣ 📂 scripts                  
- ┃  ┗ 📄 compiler.py           # Compiles all C++ files and runs the exe file if needed
- ┣ 📂 source 
- ┃  ┣ 📄 main.cpp              # Main driver file
- ┃  ┣ 📄 csvreader.cpp         # Connects the tool with the csv file (read and write)
- ┃  ┣ 📄 players.cpp           # Defines a player object
- ┃  ┣ 📄 matchmaking.cpp       # Contains the main matchmaking algorithm
- ┃  ┣ 📄 round.cpp             # Responsible for starting the round, setting results and going to the next round
- ┃  ┣ 📄 tournament.cpp        # Application that connects all units together to make the project 
- ┃  ┗ 📄 console_utils.cpp     # A list of console utility functions for better UX
- ┣ 📄 Makefile                # Platform-agnostic build system
- ┣ 📄 CHANGELOG.md             # Version history
- ┗ 📄 README.md                # You’re looking at it 😎 (Current version details)
-```
-
-
-# How to Run
-- Ensure a C++ compiler (like `g++`) and `make` are installed.
-
-### Using Make (Recommended)
-This project includes a platform-agnostic `Makefile` that works on multiple platforms.
-
-#### Linux / macOS
-Open your terminal and run:
-```bash
-# To build the project
-make
-
-# To run the application
 make run
-
-# To clean build artifacts
-make clean
 ```
+To clean build artifacts, run `make clean`.
 
-#### Windows
-You can use **MinGW** or **MSYS2**. In your terminal (Command Prompt, PowerShell, or Git Bash):
+### Option B: Compiling Manually with g++
+If you do not have `make` installed, compile all source files manually using g++:
 ```bash
-# To build the project
-make
-
-# To run the application
-make run
-
-# To clean build artifacts
-make clean
+g++ -Wall -Wextra -std=c++17 -Iinclude source/*.cpp -o swiss_management
+./swiss_management
 ```
-> [!NOTE]
-> If `make` is not recognized on Windows, you might need to use `mingw32-make`.
-
-### Manual Compilation
-Alternatively, you can use the provided scripts in the `scripts/` directory:
-
-#### Linux / macOS
-```bash
-./scripts/run.sh
-```
-
-#### Windows
-Double-click `scripts/run.bat` or run in terminal:
-```bash
-scripts/run.bat
-```
-
-#### Python (Cross-platform)
-```bash
-python scripts/compiler.py
-```
-
-## Inspiration
-I recently took part in a casual chess tournament that used the Swiss system for matchmaking. The organizers were using a digital tool to track player scores and match progress — it was clean, minimal, and super efficient.
-
-That got me curious.<br>
-👉 How does the Swiss format actually work?<br>
-👉 What kind of logic powers the matchmaking?<br>
-👉 Could I build a tool like that myself?<br>
-
-So I decided to explore the entire system from scratch — understanding the rules, structure, and pairing logic. This project is the result of that deep dive.<br>
-
-My goal? To create a lightweight, beginner-friendly Swiss Tournament Manager that works for:
-- 🏆 Serious tournament tracking
-- 🏡 Casual home games with friends and family
-
-Whether you're a chess enthusiast or just organizing a fun event, I hope this tool makes your tournament experience smoother and smarter. ♟️💻
